@@ -1,0 +1,289 @@
+<!-- TL;DR: Pixel-perfect PayPal iOS UI clone (mobile-first) -->
+
+<!-- PSEUDOCODE:
+1. Setup HTML + viewport
+2. Import Inter font
+3. Root styles (bg, font, spacing)
+4. Navbar (back arrow + centered title)
+5. Balance card (logo + title + centered amount)
+6. Toggle pills (Activity active, Currencies inactive)
+7. Transactions list (2 items)
+   - icon + title + date
+   - subtext
+   - amount aligned right
+   - message for second
+8. Footer "Show all"
+9. Use flexbox + exact spacing + shadows + rounded corners
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PayPal Clone</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --text: #0b0b0c;
+      --sub: #6b6f76;
+      --blue: #0070ba;
+      --green: #1aa85b;
+      --pill: #eef0f3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .app {
+      max-width: 420px;
+      margin: 0 auto;
+      padding-bottom: 30px;
+    }
+
+    /* NAV */
+    .nav {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid #e6e7ea;
+    }
+
+    .back {
+      position: absolute;
+      left: 16px;
+    }
+
+    .title {
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    /* BALANCE CARD */
+    .card {
+      background: var(--card);
+      margin: 16px;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: #2b2f36;
+    }
+
+    .balance {
+      text-align: center;
+      font-size: 42px;
+      font-weight: 800;
+      margin-top: 20px;
+    }
+
+    /* TOGGLE */
+    .toggle {
+      display: flex;
+      background: var(--pill);
+      border-radius: 999px;
+      margin: 0 16px 16px;
+      overflow: hidden;
+    }
+
+    .toggle div {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .active {
+      background: #000;
+      color: #fff;
+      border-radius: 999px;
+    }
+
+    .inactive {
+      color: #8c9198;
+    }
+
+    /* TRANSACTIONS */
+    .list {
+      margin: 0 16px;
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .item {
+      display: flex;
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .item + .item {
+      border-top: 1px solid #eef0f3;
+    }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #2d7ef7;
+    }
+
+    .content {
+      flex: 1;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .name {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .date {
+      font-size: 13px;
+      color: var(--sub);
+      margin-top: 2px;
+    }
+
+    .sub {
+      font-size: 13px;
+      color: var(--sub);
+      margin-top: 6px;
+    }
+
+    .amount {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .neg { color: #000; }
+    .pos { color: var(--green); }
+
+    .message {
+      font-size: 13px;
+      color: var(--sub);
+      margin-top: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* FOOTER */
+    .show {
+      text-align: center;
+      margin-top: 14px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- NAV -->
+    <div class="nav">
+      <div class="back">
+        <svg width="20" height="20" viewBox="0 0 24 24">
+          <path d="M15 18l-6-6 6-6" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="title">PayPal balance</div>
+    </div>
+
+    <!-- CARD -->
+    <div class="card">
+      <div class="card-header">
+        <img src="paypal.png" width="26" />
+        PayPal balance
+      </div>
+      <div class="balance">0,00 €</div>
+    </div>
+
+    <!-- TOGGLE -->
+    <div class="toggle">
+      <div class="active">Activity</div>
+      <div class="inactive">Currencies</div>
+    </div>
+
+    <!-- LIST -->
+    <div class="list">
+
+      <!-- ITEM 1 -->
+      <div class="item">
+        <div class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24">
+            <path d="M3 10h18M5 10v8h14v-8M7 10V6h10v4" stroke="#2d7ef7" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+
+        <div class="content">
+          <div class="top">
+            <div>
+              <div class="name">KBC Bank NV</div>
+              <div class="date">27 Mar 2026</div>
+            </div>
+            <div class="amount neg">-18.70 €</div>
+          </div>
+
+          <div class="sub">Instant transfer to bank - Completed</div>
+        </div>
+      </div>
+
+      <!-- ITEM 2 -->
+      <div class="item">
+        <div class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3" stroke="#2d7ef7" stroke-width="2" fill="none"/>
+            <path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="#2d7ef7" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <div class="content">
+          <div class="top">
+            <div>
+              <div class="name">Alexander Kokonis</div>
+              <div class="date">27 Mar 2026</div>
+            </div>
+            <div class="amount pos">+18.70 €</div>
+          </div>
+
+          <div class="sub">Money received</div>
+          <div class="message">"For 40 pack label please send labels to alexkonis7…"</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="show">Show all</div>
+
+  </div>
+</body>
+</html>
